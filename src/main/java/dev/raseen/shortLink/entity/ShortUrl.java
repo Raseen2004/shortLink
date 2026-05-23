@@ -15,21 +15,19 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "short_urls",
-    indexes = {
+@Table(name = "short_urls", indexes = {
         @Index(name = "idx_short_code", columnList = "shortCode")
-    }
-)
+})
 public class ShortUrl {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String orginalUrl;
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String originalUrl;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true, length = 20)
     private String shortCode;
 
     @Column(nullable = false)
@@ -37,9 +35,10 @@ public class ShortUrl {
 
     private LocalDateTime expiryDate;
 
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id")
     private User user;
 }
